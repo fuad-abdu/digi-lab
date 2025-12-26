@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 200 30% 98%;
+    --foreground: 210 40% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 40% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 40% 20%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 152 60% 95%;
+    --secondary-foreground: 152 60% 30%;
+
+    --muted: 200 20% 94%;
+    --muted-foreground: 210 20% 50%;
+
+    --accent: 152 60% 85%;
+    --accent-foreground: 152 60% 25%;
+
+    --success: 152 76% 45%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 25 95% 60%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 20% 88%;
+    --input: 200 20% 88%;
+    --ring: 199 89% 48%;
+
+    --radius: 1rem;
+
+    /* Lab specific colors */
+    --lab-beaker: 199 80% 70%;
+    --lab-liquid-clear: 200 60% 95%;
+    --lab-liquid-pink: 340 80% 75%;
+    --lab-dropper: 30 60% 50%;
+    --lab-glass: 200 30% 90%;
+
+    /* Gradients */
+    --gradient-sky: linear-gradient(180deg, hsl(199 89% 95%) 0%, hsl(200 30% 98%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(200 30% 97%) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(152 76% 45%) 0%, hsl(152 76% 55%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(199 89% 48%) 0%, hsl(199 89% 58%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(200 30% 70% / 0.3);
+    --shadow-card: 0 8px 30px -8px hsl(200 30% 60% / 0.25);
+    --shadow-glow: 0 0 40px hsl(199 89% 48% / 0.2);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 210 40% 10%;
+    --foreground: 200 20% 95%;
+    --card: 210 40% 12%;
+    --card-foreground: 200 20% 95%;
+    --popover: 210 40% 12%;
+    --popover-foreground: 200 20% 95%;
+    --primary: 199 89% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 152 40% 20%;
+    --secondary-foreground: 152 60% 90%;
+    --muted: 210 30% 18%;
+    --muted-foreground: 200 15% 60%;
+    --accent: 152 40% 25%;
+    --accent-foreground: 152 60% 90%;
+    --success: 152 76% 50%;
+    --success-foreground: 0 0% 100%;
+    --warning: 25 95% 55%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 200 20% 95%;
+    --border: 210 30% 20%;
+    --input: 210 30% 20%;
+    --ring: 199 89% 55%;
+    --lab-beaker: 199 60% 40%;
+    --lab-liquid-clear: 200 40% 30%;
+    --lab-liquid-pink: 340 60% 50%;
+    --lab-dropper: 30 40% 35%;
+    --lab-glass: 200 20% 25%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-malayalam antialiased;
+    background: var(--gradient-sky);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .lab-card {
+    @apply bg-card rounded-2xl p-6 shadow-card transition-all duration-500 hover:shadow-glow;
+    background: var(--gradient-card);
+  }
+
+  .lab-button {
+    @apply px-6 py-3 rounded-xl font-semibold text-primary-foreground transition-all duration-300;
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .lab-button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+  }
+
+  .lab-button:active {
+    transform: translateY(0);
+  }
+
+  .success-button {
+    background: var(--gradient-success);
+  }
+}
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
